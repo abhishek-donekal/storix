@@ -1,6 +1,7 @@
 export type Spec = { label: string; value: string };
 
 export type Product = {
+  video?: string;
   id: string;
   slug: string;
   brand: string;
@@ -35,14 +36,15 @@ export const PRODUCTS: Product[] = [
       "The Tesla EXPLR9 is built to endure extreme weather, falls, and immersion. MIL-STD-810H certified, IP68/IP69K rated, with an 8300 mAh battery, 64 MP camera, and Dual SIM connectivity — engineered for those who refuse to stay within limits.",
     price: 299,
     originalPrice: 399,
-    image: "/products/explr9-hero.jpg",
+    image: "https://teslainnovation.net/wp-content/uploads/2023/03/Tesla-Explorer-9_black_front.jpg",
     gallery: [
-      "/products/explr9-hero.jpg",
-      "/products/explr9-rugged.jpg",
-      "/products/explr9-sim.jpg",
-      "/products/explr9-battery.jpg",
-      "/products/explr9-connectivity.jpg",
+      "https://teslainnovation.net/wp-content/uploads/2023/03/Tesla-Explorer-9_black_front.jpg",
+      "https://teslainnovation.net/wp-content/uploads/2023/03/Tesla-Explorer-9_black_back-1-800x1525.jpg",
+      "https://teslainnovation.net/wp-content/uploads/2023/03/Tesla-Explorer-9_black_side-1-1.jpg",
+      "https://teslainnovation.net/wp-content/uploads/2023/03/Tesla-Explorer-9_black_bottom-view-800x191.jpg",
+      "https://teslainnovation.net/wp-content/uploads/2023/03/Tesla-Explorer-9_black_top-view-800x191.jpg",
     ],
+    video: "https://www.youtube.com/embed/qxe5kKzuvZY",
     colors: [
       { name: "Tactical Black", hex: "#1a1a1a" },
     ],

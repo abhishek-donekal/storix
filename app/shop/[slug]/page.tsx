@@ -1,25 +1,21 @@
+"use client";
+
 import { notFound } from "next/navigation";
 import { getProduct, PRODUCTS } from "@/lib/products";
 import { AddToCartButton } from "@/components/AddToCartButton";
+import Image from "next/image";
+import { useState, use } from "react";
 
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
-}
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const p = getProduct(slug);
-  if (!p) return { title: "Not Found" };
-  return {
-    title: `${p.brand} ${p.name} — Tesla Phones`,
-    description: p.description,
-  };
-}
-
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = use(params);
   const p = getProduct(slug);
   if (!p) notFound();
+
+  return <ProductDetail product={p} />;
+}
+
+function ProductDetail({ product: p }: { product: NonNullable<ReturnType<typeof getProduct>> }) {
+  const [activeImg, setActiveImg] = useState(0);
 
   return (
     <div className="section">
@@ -35,60 +31,67 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         {/* Product layout */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "start", marginBottom: 80 }}>
-          {/* Left — visual */}
+          {/* Left — image gallery */}
           <div>
+            {/* Main image */}
             <div
               style={{
+                position: "relative",
                 aspectRatio: "1",
-                background: "linear-gradient(135deg, #111 0%, #1a1a1a 50%, #0d0d0d 100%)",
+                background: "#111",
                 borderRadius: 12,
                 border: "1px solid var(--border)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                position: "relative",
                 overflow: "hidden",
+                marginBottom: 12,
               }}
             >
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  background: "radial-gradient(circle at 50% 40%, rgba(232,93,4,0.1) 0%, transparent 60%)",
-                }}
+              <Image
+                src={p.gallery[activeImg]}
+                alt={`${p.brand} ${p.name} view ${activeImg + 1}`}
+                fill
+                style={{ objectFit: "contain", padding: "16px" }}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                priority
               />
-              <div style={{ fontSize: "6rem", marginBottom: 16 }}>📱</div>
-              <div style={{ fontWeight: 900, fontSize: "2rem", letterSpacing: "0.1em" }}>TESLA</div>
-              <div style={{ fontSize: "0.9rem", letterSpacing: "0.25em", color: "var(--accent)", textTransform: "uppercase", marginTop: 4 }}>
-                {p.name}
-              </div>
-
-              {/* Cert badges */}
-              <div style={{ position: "absolute", bottom: 20, display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", padding: "0 20px" }}>
+              {/* Cert badges overlay */}
+              <div style={{ position: "absolute", top: 12, right: 12, display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
                 {p.certifications.map((c) => (
-                  <span
-                    key={c}
-                    style={{
-                      background: "rgba(59,130,246,0.15)",
-                      border: "1px solid rgba(59,130,246,0.3)",
-                      color: "#93c5fd",
-                      fontSize: "0.6rem",
-                      fontWeight: 800,
-                      letterSpacing: "0.1em",
-                      padding: "4px 10px",
-                      borderRadius: 2,
-                    }}
-                  >
+                  <span key={c} style={{ background: "rgba(59,130,246,0.9)", color: "#fff", fontSize: "0.58rem", fontWeight: 800, letterSpacing: "0.08em", padding: "3px 8px", borderRadius: 2 }}>
                     {c}
                   </span>
                 ))}
               </div>
             </div>
 
-            <p style={{ fontSize: "0.72rem", color: "var(--muted)", marginTop: 10, textAlign: "center" }}>
-              * Add your actual product photo to /public/products/explr9-hero.jpg
-            </p>
+            {/* Thumbnail strip */}
+            <div style={{ display: "flex", gap: 8 }}>
+              {p.gallery.map((img, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActiveImg(i)}
+                  style={{
+                    position: "relative",
+                    width: 60,
+                    height: 60,
+                    background: "#111",
+                    border: `2px solid ${activeImg === i ? "var(--accent)" : "var(--border)"}`,
+                    borderRadius: 6,
+                    overflow: "hidden",
+                    cursor: "pointer",
+                    flexShrink: 0,
+                    padding: 0,
+                  }}
+                >
+                  <Image
+                    src={img}
+                    alt={`View ${i + 1}`}
+                    fill
+                    style={{ objectFit: "contain", padding: "4px" }}
+                    sizes="60px"
+                  />
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Right — info */}
@@ -251,6 +254,42 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             ))}
           </div>
         </div>
+
+        {/* Video */}
+        {p.video && (
+          <div style={{ marginBottom: 64 }}>
+            <h2 style={{ fontSize: "1.5rem", fontWeight: 900, marginBottom: 8 }}>Watch the EXPLR9</h2>
+            <p style={{ color: "var(--muted)", fontSize: "0.88rem", marginBottom: 20 }}>
+              See the Tesla EXPLR9 in action — features, drop tests, and real-world usage.
+            </p>
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                paddingBottom: "56.25%",
+                background: "#111",
+                borderRadius: 12,
+                border: "1px solid var(--border)",
+                overflow: "hidden",
+              }}
+            >
+              <iframe
+                src={p.video}
+                title="Tesla EXPLR9 Official Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  width: "100%",
+                  height: "100%",
+                  border: "none",
+                }}
+              />
+            </div>
+          </div>
+        )}
 
         {/* Disclaimer */}
         <div

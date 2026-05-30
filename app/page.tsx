@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { PRODUCTS } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -122,67 +123,30 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right — product visual */}
+          {/* Right — real product image */}
           <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
             <div
               style={{
-                width: 280,
-                height: 520,
-                background: "linear-gradient(160deg, #1a1a1a 0%, #111 50%, #0d0d0d 100%)",
-                borderRadius: 24,
-                border: "1px solid var(--border)",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
                 position: "relative",
-                boxShadow: "0 40px 80px rgba(0,0,0,0.6), 0 0 60px rgba(232,93,4,0.08)",
+                width: 300,
+                height: 540,
+                borderRadius: 24,
+                overflow: "hidden",
+                boxShadow: "0 40px 80px rgba(0,0,0,0.7), 0 0 60px rgba(232,93,4,0.1)",
               }}
             >
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  borderRadius: 24,
-                  background: "radial-gradient(circle at 50% 30%, rgba(232,93,4,0.06) 0%, transparent 60%)",
-                }}
+              <Image
+                src={p.image}
+                alt="Tesla EXPLR9"
+                fill
+                style={{ objectFit: "contain" }}
+                sizes="300px"
+                priority
               />
-              <div style={{ fontSize: "5rem", marginBottom: 16 }}>📱</div>
-              <div
-                style={{
-                  fontWeight: 900,
-                  fontSize: "1.8rem",
-                  letterSpacing: "0.1em",
-                  color: "var(--text)",
-                }}
-              >
-                TESLA
-              </div>
-              <div style={{ fontSize: "0.7rem", letterSpacing: "0.2em", color: "var(--accent)", textTransform: "uppercase", marginTop: 4 }}>
-                EXPLR9
-              </div>
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: 24,
-                  display: "flex",
-                  gap: 6,
-                }}
-              >
+              {/* Cert overlay */}
+              <div style={{ position: "absolute", bottom: 16, left: 0, right: 0, display: "flex", gap: 6, justifyContent: "center" }}>
                 {p.certifications.map((c) => (
-                  <span
-                    key={c}
-                    style={{
-                      background: "rgba(232,93,4,0.15)",
-                      border: "1px solid rgba(232,93,4,0.3)",
-                      color: "#fdba74",
-                      fontSize: "0.5rem",
-                      fontWeight: 800,
-                      letterSpacing: "0.08em",
-                      padding: "3px 7px",
-                      borderRadius: 2,
-                    }}
-                  >
+                  <span key={c} style={{ background: "rgba(59,130,246,0.9)", color: "#fff", fontSize: "0.52rem", fontWeight: 800, letterSpacing: "0.08em", padding: "3px 8px", borderRadius: 2 }}>
                     {c}
                   </span>
                 ))}
@@ -228,6 +192,41 @@ export default function Home() {
                 <p style={{ fontSize: "0.83rem", color: "var(--muted)", lineHeight: 1.65 }}>{f.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── VIDEO ── */}
+      <section className="section">
+        <div className="container" style={{ maxWidth: 900 }}>
+          <div style={{ textAlign: "center", marginBottom: 36 }}>
+            <div style={{ fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 10 }}>
+              See It in Action
+            </div>
+            <h2 style={{ fontSize: "clamp(1.8rem, 4vw, 2.4rem)", fontWeight: 900 }}>Watch the EXPLR9</h2>
+            <p style={{ color: "var(--muted)", fontSize: "0.95rem", marginTop: 10 }}>
+              Real-world tests, drop survival, and all-terrain performance.
+            </p>
+          </div>
+          <div
+            style={{
+              position: "relative",
+              width: "100%",
+              paddingBottom: "56.25%",
+              background: "#111",
+              borderRadius: 16,
+              border: "1px solid var(--border)",
+              overflow: "hidden",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
+            }}
+          >
+            <iframe
+              src="https://www.youtube.com/embed/qxe5kKzuvZY"
+              title="Tesla EXPLR9 Official Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
+            />
           </div>
         </div>
       </section>

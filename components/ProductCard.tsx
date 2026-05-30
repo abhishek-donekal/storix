@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import type { Product } from "@/lib/products";
 import { useCart } from "@/lib/cart-context";
 import { useState } from "react";
@@ -39,10 +40,7 @@ export function ProductCard({ product }: { product: Product }) {
           style={{
             position: "relative",
             aspectRatio: "4/3",
-            background: "linear-gradient(135deg, #111 0%, #1a1a1a 50%, #0d0d0d 100%)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            background: "#111",
             overflow: "hidden",
           }}
         >
@@ -53,6 +51,7 @@ export function ProductCard({ product }: { product: Product }) {
                 position: "absolute",
                 top: 12,
                 left: 12,
+                zIndex: 2,
                 background: "var(--accent)",
                 color: "#fff",
               }}
@@ -60,28 +59,24 @@ export function ProductCard({ product }: { product: Product }) {
               {product.badge}
             </span>
           )}
-          {/* Product silhouette placeholder */}
-          <div style={{ textAlign: "center" }}>
-            <div style={{ fontSize: "4rem", marginBottom: 8 }}>📱</div>
-            <div style={{ fontSize: "0.7rem", letterSpacing: "0.15em", color: "var(--muted)", textTransform: "uppercase" }}>
-              {product.brand}
-            </div>
-            <div style={{ fontSize: "1.1rem", fontWeight: 800, letterSpacing: "0.1em", color: "var(--text)" }}>
-              {product.name}
-            </div>
-          </div>
+          <Image
+            src={product.image}
+            alt={`${product.brand} ${product.name}`}
+            fill
+            style={{ objectFit: "contain", padding: "12px" }}
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
           {/* Cert badges */}
-          <div style={{ position: "absolute", bottom: 12, right: 12, display: "flex", gap: 4 }}>
+          <div style={{ position: "absolute", bottom: 10, right: 10, zIndex: 2, display: "flex", gap: 4, flexWrap: "wrap", justifyContent: "flex-end" }}>
             {product.certifications.map((c) => (
               <span
                 key={c}
                 style={{
-                  background: "rgba(59,130,246,0.15)",
-                  border: "1px solid rgba(59,130,246,0.3)",
-                  color: "#93c5fd",
-                  fontSize: "0.55rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.08em",
+                  background: "rgba(59,130,246,0.85)",
+                  color: "#fff",
+                  fontSize: "0.52rem",
+                  fontWeight: 800,
+                  letterSpacing: "0.06em",
                   padding: "2px 6px",
                   borderRadius: 2,
                 }}
