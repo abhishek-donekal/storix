@@ -51,7 +51,7 @@ export function ScrollCanvas() {
        visible beside the content column
     ══════════════════════════════════ */
     const phoneGroup = new THREE.Group();
-    phoneGroup.position.set(2.8, 0, 0); // right side
+    phoneGroup.position.set(2.4, 0, 0); // right half of viewport
     scene.add(phoneGroup);
 
     /* Body */
@@ -279,7 +279,7 @@ export function ScrollCanvas() {
       phoneGroup.position.y = Math.sin(t * 0.8) * 0.12;
 
       /* Phone drifts left as user scrolls (parallax) */
-      phoneGroup.position.x = THREE.MathUtils.lerp(2.8, 1.5, s);
+      phoneGroup.position.x = THREE.MathUtils.lerp(2.4, 0.8, s);
 
       /* Camera */
       camera.position.z = THREE.MathUtils.lerp(7, 5.5, s);

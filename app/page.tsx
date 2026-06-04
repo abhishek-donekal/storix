@@ -27,119 +27,118 @@ export default function Home() {
       <ScrollCanvas />
 
       {/* ════════════════════════════════════════════════
-          HERO — Rule 4: glassmorphism overlay
+          HERO — text floats LEFT, 3D phone owns the RIGHT
+          No card on the right so the Three.js scene shows
           ════════════════════════════════════════════════ */}
-      <section style={{ paddingTop: 32, paddingBottom: 0 }}>
+      <section style={{ minHeight: "88vh", display: "flex", alignItems: "center" }}>
         <div className="container">
-          <div
-            style={{ display: "grid", gridTemplateColumns: "1fr 300px", gap: 20, alignItems: "stretch" }}
-            className="hero-grid"
-          >
-            {/* Left glass card */}
-            <div
-              style={{
-                ...glass,
-                padding: "44px 40px",
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                minHeight: 360,
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              <div style={{ position: "relative", zIndex: 1 }}>
-                <div style={{ display: "flex", gap: 8, marginBottom: 18, flexWrap: "wrap" }}>
-                  {p.certifications.map((c) => (
-                    <span
-                      key={c}
-                      style={{
-                        background: "rgba(29,110,245,0.25)",
-                        border: "1px solid rgba(29,110,245,0.4)",
-                        color: "#93c5fd",
-                        fontSize: "0.58rem",
-                        fontWeight: 800,
-                        letterSpacing: "0.12em",
-                        padding: "3px 10px",
-                        borderRadius: 4,
-                        textTransform: "uppercase",
-                      }}
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
-                <h1
+          {/* Only left 48% has content — right half is clear for the 3D */}
+          <div style={{ maxWidth: 520 }}>
+            {/* Cert badges */}
+            <div style={{ display: "flex", gap: 8, marginBottom: 20, flexWrap: "wrap" }}>
+              {p.certifications.map((c) => (
+                <span
+                  key={c}
                   style={{
-                    fontSize: "clamp(1.9rem, 4vw, 2.8rem)",
-                    fontWeight: 900,
-                    lineHeight: 1.08,
-                    letterSpacing: "-0.02em",
-                    color: "#f0f2f5",
-                    marginBottom: 14,
+                    background: "rgba(29,110,245,0.20)",
+                    border: "1px solid rgba(29,110,245,0.45)",
+                    color: "#93c5fd",
+                    fontSize: "0.58rem",
+                    fontWeight: 800,
+                    letterSpacing: "0.14em",
+                    padding: "4px 11px",
+                    borderRadius: 4,
+                    textTransform: "uppercase",
                   }}
                 >
-                  The Best<br />Rugged Phone<br />Collection
-                </h1>
-                <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.55)", marginBottom: 30, maxWidth: 360, lineHeight: 1.7 }}>
-                  Military-grade certified. IP68/IP69K rated. 8300 mAh. Built for explorers who refuse to stay within limits.
-                </p>
-                <Link href="/shop/explr9" className="btn-outline">
-                  Shop Now
-                </Link>
-              </div>
-
-              {/* Floating phone images */}
-              <div
-                style={{
-                  position: "absolute",
-                  right: 0,
-                  bottom: 0,
-                  display: "flex",
-                  alignItems: "flex-end",
-                  gap: 10,
-                  paddingRight: 20,
-                  pointerEvents: "none",
-                }}
-              >
-                <div style={{ position: "relative", width: 115, height: 210 }}>
-                  <Image src={p.gallery[0]} alt="EXPLR9 front" fill style={{ objectFit: "contain", objectPosition: "bottom" }} sizes="115px" priority />
-                </div>
-                <div style={{ position: "relative", width: 115, height: 175 }}>
-                  <Image src={p.gallery[1]} alt="EXPLR9 back" fill style={{ objectFit: "contain", objectPosition: "bottom" }} sizes="115px" priority />
-                </div>
-              </div>
-            </div>
-
-            {/* Right: stacked dark glass category cards */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              {[
-                { label: "EXPLR9", imgIdx: 0 },
-                { label: "All Models", imgIdx: 1 },
-              ].map(({ label, imgIdx }) => (
-                <Link
-                  key={label}
-                  href="/shop"
-                  style={{
-                    ...glass,
-                    background: "rgba(13, 27, 46, 0.80)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    flex: 1,
-                    padding: "24px 20px",
-                    textDecoration: "none",
-                    overflow: "hidden",
-                    minHeight: 160,
-                  }}
-                >
-                  <span style={{ color: "#f0f2f5", fontWeight: 700, fontSize: "1rem" }}>{label}</span>
-                  <div style={{ position: "relative", width: 70, height: 115 }}>
-                    <Image src={p.gallery[imgIdx]} alt={label} fill style={{ objectFit: "contain" }} sizes="70px" />
-                  </div>
-                </Link>
+                  {c}
+                </span>
               ))}
             </div>
+
+            <h1
+              style={{
+                fontSize: "clamp(2.4rem, 5vw, 4rem)",
+                fontWeight: 900,
+                lineHeight: 1.05,
+                letterSpacing: "-0.03em",
+                color: "#f0f2f5",
+                marginBottom: 18,
+                textShadow: "0 0 80px rgba(29,110,245,0.3)",
+              }}
+            >
+              The Best<br />
+              <span style={{ color: "#1d6ef5" }}>Rugged</span> Phone<br />
+              Collection
+            </h1>
+
+            <p style={{ fontSize: "1rem", color: "rgba(255,255,255,0.5)", marginBottom: 36, lineHeight: 1.75 }}>
+              Military-grade certified. IP68/IP69K rated.<br />
+              8300 mAh. Built for explorers.
+            </p>
+
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+              <Link href="/shop/explr9" className="btn-primary" style={{ padding: "14px 32px", fontSize: "0.9rem" }}>
+                Buy Now — $299
+              </Link>
+              <Link href="/#features" className="btn-outline" style={{ padding: "14px 32px", fontSize: "0.9rem" }}>
+                See Features
+              </Link>
+            </div>
+
+            {/* Quick stats */}
+            <div style={{ display: "flex", gap: 32, marginTop: 48, flexWrap: "wrap" }}>
+              {[
+                { val: '6.78"', label: "Display" },
+                { val: "8300", label: "mAh" },
+                { val: "64MP", label: "Camera" },
+                { val: "8GB", label: "RAM" },
+              ].map((s) => (
+                <div key={s.label}>
+                  <div style={{ fontSize: "1.5rem", fontWeight: 900, color: "#f0f2f5" }}>{s.val}</div>
+                  <div style={{ fontSize: "0.62rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.3)", marginTop: 2 }}>{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════════
+          PRODUCT STRIP — compact cards below the hero
+          ════════════════════════════════════════════════ */}
+      <section style={{ paddingBottom: 0 }}>
+        <div className="container">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }} className="cat-grid">
+            {[
+              { label: "EXPLR9", sub: "All Terrain", imgIdx: 0 },
+              { label: "All Models", sub: "View Shop", imgIdx: 1 },
+              { label: "Accessories", sub: "Cases & More", imgIdx: 3 },
+            ].map(({ label, sub, imgIdx }) => (
+              <Link
+                key={label}
+                href="/shop"
+                style={{
+                  ...glass,
+                  background: "rgba(13,27,46,0.75)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "20px 20px",
+                  textDecoration: "none",
+                  overflow: "hidden",
+                  minHeight: 110,
+                }}
+              >
+                <div>
+                  <div style={{ color: "#f0f2f5", fontWeight: 700, fontSize: "0.95rem" }}>{label}</div>
+                  <div style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.72rem", marginTop: 4 }}>{sub}</div>
+                </div>
+                <div style={{ position: "relative", width: 65, height: 100 }}>
+                  <Image src={p.gallery[imgIdx]} alt={label} fill style={{ objectFit: "contain" }} sizes="65px" />
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -171,40 +170,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ════════════════════════════════════════════════
-          CATEGORY GRID
-          ════════════════════════════════════════════════ */}
-      <section style={{ paddingTop: 24, paddingBottom: 48 }}>
-        <div className="container">
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }} className="cat-grid">
-            {[
-              { label: "Rugged", imgIdx: 2 },
-              { label: "Accessories", imgIdx: 3 },
-              { label: "Cases", imgIdx: 4 },
-            ].map(({ label, imgIdx }) => (
-              <Link
-                key={label}
-                href="/shop"
-                style={{
-                  ...glass,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "24px 20px",
-                  textDecoration: "none",
-                  minHeight: 130,
-                  overflow: "hidden",
-                }}
-              >
-                <span style={{ fontWeight: 700, fontSize: "1rem", color: "#f0f2f5" }}>{label}</span>
-                <div style={{ position: "relative", width: 90, height: 90 }}>
-                  <Image src={p.gallery[imgIdx]} alt={label} fill style={{ objectFit: "contain" }} sizes="90px" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ════════════════════════════════════════════════
           FEATURES — Rule 4: glass cards
