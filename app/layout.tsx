@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-screen flex-col" style={{ backgroundColor: "var(--bg)", color: "var(--text)" }}>
         <CartProvider>
           <Navbar />
-          <main className="flex-1 pt-[68px]">{children}</main>
+          <main className="flex-1 pt-[112px]">{children}</main>
           <Footer />
         </CartProvider>
       </body>
